@@ -1,0 +1,20 @@
+@import url("https://fonts.googleapis.com/css2?family=Encode+Sans+Expanded:wght@300;400;500;700&family=League+Gothic&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Encode+Sans+Expanded:wght@300;400;500;700&family=League+Gothic&family=Libre+Bodoni:ital,wght@0,400..700;1,400..700&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "League Gothic", "sans-serif";
+  --font-serif: "Libre Bodoni", "serif";
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: #0c0a09;
+  font-family: var(--font-sans);
+  letter-spacing: 1.2px;
+  background-repeat: no-repeat;
+  min-height: 100vh;
+  color: #f7f7f7;
+}

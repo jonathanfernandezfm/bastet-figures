@@ -1,0 +1,84 @@
+---
+import { cn } from "@/lib/utils.ts";
+const { pathname } = Astro.url;
+
+const menuItems = {
+  left: [
+    { name: "Home", href: "/" },
+    { name: "Latest models", href: "/latest-models" },
+    { name: "Coming models", href: "/coming-models" },
+  ],
+  right: [
+    { name: "Team", href: "/team" },
+    { name: "Socials", href: "/socials" },
+    { name: "Contact", href: "/contact" },
+  ],
+};
+---
+
+<style>
+  nav::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    background:
+      linear-gradient(
+        50deg,
+        rgba(25, 22, 20, 1) 25%,
+        rgb(73 65 37 / 49%) 50%,
+        rgba(25, 22, 20, 1) 85%
+      ),
+      #0c0a09;
+    width: 100%;
+    height: 100%;
+    -webkit-mask-image: url("/images/header-mask.png");
+    mask-image: url("/images/header-mask.png");
+    mask-repeat: no-repeat;
+    mask-size: 100% 90px;
+    z-index: -1;
+  }
+</style>
+
+<header class="z-40 fixed mx-auto left-1/2 -translate-x-1/2">
+  <nav class="pt-6 pb-12 relative mx-auto w-fit px-[100px] z-0">
+    <ul
+      class="bg-transparent flex gap-x-20 text-xl uppercase font-bold text-stone-500"
+    >
+      <div class="flex gap-x-[70px]">
+        {
+          menuItems.left.map((item) => (
+            <li class="whitespace-nowrap">
+              <a
+                href={item.href}
+                class={cn(
+                  pathname === item.href && "text-yellow-500",
+                  "hover:text-yellow-300",
+                )}
+              >
+                {item.name}
+              </a>
+            </li>
+          ))
+        }
+      </div>
+      <div class="w-[150px] relative">
+        <img
+          src="/images/logo-vertical.svg"
+          class="-mt-6 w-full h-[220px] absolute object-contain bg-no-repeat"
+        />
+      </div>
+      <div class="flex gap-x-28">
+        {
+          menuItems.right.map((item) => (
+            <li>
+              <a href={item.href} class="hover:text-yellow-300">
+                {item.name}
+              </a>
+            </li>
+          ))
+        }
+      </div>
+    </ul>
+  </nav>
+</header>
